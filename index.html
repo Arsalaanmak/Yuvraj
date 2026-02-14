@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Tribute to Brotherhood</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #E8C252;
+            --gold-light: #FFE08A;
+            --gold-dark: #C9A83E;
+            --gold-glow: rgba(232, 194, 82, 0.6);
+            --bg-deep: #080808;
+            --bg-section: #0B0B0B;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.82);
+            --text-dim: rgba(255, 255, 255, 0.45);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            width: 100vw;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           PRELOADER
+           ============================================ */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+        }
+
+        #preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-line {
+            width: 60px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin-bottom: 30px;
+            animation: preloaderPulse 2s ease-in-out infinite;
+        }
+
+        .preloader-text {
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            animation: preloaderFade 2s ease-in-out infinite;
+        }
+
+        .preloader-tap {
+            position: absolute;
+            bottom: 80px;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            animation: preloaderFade 2.5s ease-in-out infinite;
+        }
+
+        @keyframes preloaderPulse {
+            0%, 100% { width: 60px; opacity: 0.4; }
+            50% { width: 120px; opacity: 1; }
+        }
+
+        @keyframes preloaderFade {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.9; }
+        }
+
+        /* ============================================
+           MAIN CONTAINER
+           ============================================ */
+        #main-experience {
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        #main-experience.visible {
+            opacity: 1;
+        }
+
+        /* ============================================
+           SECTION BASE
+           ============================================ */
+        .scene {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 50px 32px;
+        }
+
+        /* ============================================
+           ANIMATED BACKGROUND
+           ============================================ */
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -3;
+            background: linear-gradient(180deg, #080808 0%, #0D0A05 25%, #080808 50%, #06050A 75%, #080808 100%);
+            background-size: 100% 400%;
+            animation: gradientShift 20s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 0% 100%; }
+        }
+
+        /* ============================================
+           PARTICLE CANVAS
+           ============================================ */
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ============================================
+           LIGHT FLARES
+           ============================================ */
+        .light-flare {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -2;
+            filter: blur(80px);
+            opacity: 0;
+            animation: flareFloat 12s ease-in-out infinite;
+        }
+
+        .flare-1 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(232, 194, 82, 0.1) 0%, transparent 70%);
+            top: 10%; right: -100px;
+        }
+
+        .flare-2 {
+            width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(200, 160, 60, 0.07) 0%, transparent 70%);
+            bottom: 20%; left: -80px;
+            animation-delay: 4s;
+        }
+
+        .flare-3 {
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(232, 194, 82, 0.06) 0%, transparent 70%);
+            top: 50%; right: 20%;
+            animation-delay: 8s;
+        }
+
+        @keyframes flareFloat {
+            0%, 100% { opacity: 0; transform: translate(0, 0) scale(0.8); }
+            30% { opacity: 1; }
+            50% { opacity: 1; transform: translate(-30px, 20px) scale(1.2); }
+            70% { opacity: 1; }
+        }
+
+        /* ============================================
+           LIGHT STREAKS
+           ============================================ */
+        .light-streak {
+            position: fixed;
+            width: 1px;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        .streak-1 {
+            left: 15%;
+            background: linear-gradient(180deg, transparent 0%, rgba(232, 194, 82, 0.04) 40%, rgba(232, 194, 82, 0.1) 50%, rgba(232, 194, 82, 0.04) 60%, transparent 100%);
+            animation: streakMove 8s ease-in-out infinite 2s;
+        }
+
+        .streak-2 {
+            right: 25%;
+            background: linear-gradient(180deg, transparent 0%, rgba(232, 194, 82, 0.03) 30%, rgba(232, 194, 82, 0.07) 50%, rgba(232, 194, 82, 0.03) 70%, transparent 100%);
+            animation: streakMove 10s ease-in-out infinite 5s;
+        }
+
+        @keyframes streakMove {
+            0%, 100% { opacity: 0; transform: translateY(50px); }
+            20% { opacity: 1; }
+            50% { opacity: 1; transform: translateY(-30px); }
+            80% { opacity: 1; }
+        }
+
+        /* ============================================
+           GOLD SEPARATOR LINES
+           ============================================ */
+        .gold-line {
+            width: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 20px 0;
+        }
+
+        .gold-line.visible { width: 100px; }
+
+        .gold-line-short {
+            width: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+        }
+
+        .gold-line-short.visible { width: 40px; }
+
+        /* ============================================
+           REVEAL ANIMATIONS
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.2s; }
+        .reveal-delay-2 { transition-delay: 0.4s; }
+        .reveal-delay-3 { transition-delay: 0.6s; }
+        .reveal-delay-4 { transition-delay: 0.8s; }
+        .reveal-delay-5 { transition-delay: 1.0s; }
+        .reveal-delay-6 { transition-delay: 1.2s; }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ============================================
+           SCENE 1: CINEMATIC INTRO
+           ============================================ */
+        #scene-intro {
+            min-height: 100vh;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .intro-year {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .intro-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(30px, 8vw, 46px);
+            font-weight: 500;
+            letter-spacing: 2px;
+            line-height: 1.45;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+            text-shadow: 0 0 60px rgba(232, 194, 82, 0.15);
+        }
+
+        .intro-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(11px, 3vw, 14px);
+            font-weight: 500;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-top: 28px;
+            text-shadow: 0 0 30px rgba(232, 194, 82, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: scrollIndFadeIn 1s ease 3.5s forwards;
+        }
+
+        .scroll-indicator span {
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .scroll-arrow {
+            width: 1px; height: 30px;
+            background: linear-gradient(180deg, var(--gold-primary), transparent);
+            animation: scrollArrow 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollArrow {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+            50% { opacity: 0.9; transform: scaleY(1); }
+        }
+
+        @keyframes scrollIndFadeIn { to { opacity: 1; } }
+
+        /* ============================================
+           SCENE 2: DISTANCE
+           ============================================ */
+        #scene-distance {
+            text-align: center;
+            padding: 70px 35px;
+        }
+
+        .distance-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+
+        .distance-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(24px, 6.5vw, 34px);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.75;
+            color: #FFFFFF;
+            max-width: 330px;
+            margin: 0 auto;
+        }
+
+        .distance-quote em {
+            color: var(--gold-primary);
+            font-style: italic;
+            text-shadow: 0 0 25px rgba(232, 194, 82, 0.25);
+        }
+
+        .distance-sub {
+            font-size: clamp(18px, 4.5vw, 22px) !important;
+            color: rgba(255,255,255,0.65) !important;
+        }
+
+        /* ============================================
+           SCENE 3: EMOTIONAL MESSAGE
+           ============================================ */
+        #scene-message {
+            text-align: center;
+            padding: 80px 35px;
+        }
+
+        .msg-block {
+            margin-bottom: 45px;
+            max-width: 320px;
+        }
+
+        .msg-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px, 5.5vw, 26px);
+            font-weight: 400;
+            line-height: 1.85;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .msg-text .highlight {
+            color: var(--gold-light);
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(232, 194, 82, 0.25);
+        }
+
+        .msg-text .strong-word {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           SCENE 4: MEMORIES
+           ============================================ */
+        #scene-memories {
+            text-align: center;
+            padding: 70px 30px;
+            min-height: 120vh;
+        }
+
+        .memory-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 60px;
+            font-weight: 500;
+        }
+
+        .memory-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .memory-fragment {
+            position: relative;
+            width: 280px;
+            padding: 28px 24px;
+            border: 1px solid rgba(232, 194, 82, 0.15);
+            border-radius: 3px;
+            background: rgba(232, 194, 82, 0.03);
+            overflow: hidden;
+        }
+
+        .memory-fragment::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(232, 194, 82, 0.08), transparent);
+            transition: left 1.5s ease;
+        }
+
+        .memory-fragment.visible::before { left: 100%; }
+
+        .memory-fragment-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.5px;
+            text-align: center;
+            line-height: 1.65;
+            font-weight: 400;
+        }
+
+        .memory-fragment-number {
+            position: absolute;
+            top: 10px; left: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            color: var(--gold-dark);
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        .memories-outro {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px, 5.5vw, 26px);
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(255,255,255,0.6);
+            max-width: 300px;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           SCENE 5: BUILD-UP
+           ============================================ */
+        #scene-buildup {
+            text-align: center;
+            padding: 80px 30px;
+            min-height: 110vh;
+        }
+
+        .buildup-word {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(32px, 10vw, 54px);
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .buildup-word.gold {
+            color: var(--gold-primary);
+            text-shadow: 0 0 50px rgba(232, 194, 82, 0.4), 0 0 100px rgba(232, 194, 82, 0.15);
+        }
+
+        .buildup-word.white { color: #FFFFFF; }
+
+        .buildup-word.dim {
+            color: rgba(255,255,255,0.55);
+            font-weight: 400;
+            font-size: clamp(22px, 6.5vw, 32px);
+            letter-spacing: 10px;
+        }
+
+        .buildup-separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 35px 0;
+        }
+
+        .buildup-dot {
+            width: 4px; height: 4px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .buildup-dot.visible { opacity: 1; }
+
+        .buildup-bridge {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(18px, 5vw, 24px);
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(255,255,255,0.7);
+            max-width: 290px;
+            line-height: 1.8;
+            margin: 30px 0;
+        }
+
+        /* ============================================
+           SCENE 6: FINAL REVEAL
+           ============================================ */
+        #scene-finale {
+            min-height: 100vh;
+            text-align: center;
+            padding: 60px 30px;
+            position: relative;
+        }
+
+        .finale-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .finale-pretext {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(16px, 4vw, 20px);
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(255,255,255,0.55);
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+        }
+
+        .finale-main {
+            position: relative;
+            display: inline-block;
+        }
+
+        .finale-hb {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(15px, 4vw, 20px);
+            font-weight: 500;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 15px;
+            display: block;
+            text-shadow: 0 0 20px rgba(232, 194, 82, 0.2);
+        }
+
+        .finale-name {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(40px, 12vw, 62px);
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--gold-primary);
+            position: relative;
+            display: inline-block;
+            line-height: 1.3;
+            text-shadow: 0 0 40px rgba(232, 194, 82, 0.3);
+        }
+
+        .finale-name .bhai {
+            display: block;
+            font-size: clamp(30px, 9vw, 48px);
+            font-weight: 500;
+            letter-spacing: 8px;
+            color: var(--gold-light);
+        }
+
+        .finale-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px; height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 194, 82, 0.15) 0%, rgba(232, 194, 82, 0.05) 40%, transparent 70%);
+            z-index: -1;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .finale-glow.active {
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+        }
+
+        .finale-name::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 224, 138, 0.2) 50%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .finale-name.shimmer::after {
+            animation: nameShimmer 3s ease-in-out infinite 1s;
+        }
+
+        @keyframes nameShimmer {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .finale-period {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: clamp(40px, 12vw, 62px);
+            font-weight: 700;
+            color: var(--gold-primary);
+            opacity: 0;
+        }
+
+        .finale-period.pop {
+            animation: periodPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes periodPop {
+            0% { opacity: 0; transform: scale(3); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .finale-posttext {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(15px, 3.8vw, 19px);
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(255,255,255,0.5);
+            margin-top: 50px;
+            letter-spacing: 0.5px;
+            line-height: 1.85;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .finale-signature {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(232, 194, 82, 0.15);
+            display: inline-block;
+        }
+
+        .finale-from {
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .finale-sender {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(18px, 4.5vw, 22px);
+            font-weight: 500;
+            font-style: italic;
+            color: var(--gold-dark);
+        }
+
+        .radial-burst {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0; height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 194, 82, 0.1), transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+            transition: width 3s ease, height 3s ease, opacity 3s ease;
+            opacity: 0;
+        }
+
+        .radial-burst.active {
+            width: 800px; height: 800px;
+            opacity: 1;
+        }
+
+        /* ============================================
+           SCENE 7: BIRTHDAY CAKE
+           ============================================ */
+        #scene-cake {
+            min-height: 80vh;
+            text-align: center;
+            padding: 60px 30px;
+            position: relative;
+        }
+
+        .cake-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ---- CAKE CSS ART ---- */
+        .cake {
+            position: relative;
+            margin-top: 30px;
+        }
+
+        /* Candle */
+        .candle-group {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: -2px;
+            z-index: 5;
+        }
+
+        /* Flame container */
+        .flame-container {
+            position: relative;
+            width: 20px;
+            height: 36px;
+            margin-bottom: -4px;
+        }
+
+        /* Outer flame (glow) */
+        .flame-glow {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 40px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            background: radial-gradient(ellipse, rgba(255, 200, 50, 0.35) 0%, rgba(255, 150, 20, 0.1) 50%, transparent 70%);
+            filter: blur(8px);
+            animation: flameGlow 0.8s ease-in-out infinite alternate;
+        }
+
+        /* Main flame */
+        .flame {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 22px;
+            background: linear-gradient(0deg, #FF9500 0%, #FFD700 40%, #FFFBE6 85%, #FFFFFF 100%);
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            animation: flameWave 1.2s ease-in-out infinite;
+            transform-origin: bottom center;
+            box-shadow: 0 0 8px 2px rgba(255, 180, 0, 0.5), 0 0 20px 4px rgba(255, 150, 0, 0.25);
+        }
+
+        /* Inner blue core */
+        .flame-core {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: linear-gradient(0deg, #4488FF 0%, #88BBFF 60%, transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flameCore 0.9s ease-in-out infinite alternate;
+        }
+
+        @keyframes flameWave {
+            0% { transform: translateX(-50%) rotate(-3deg) scaleX(1) scaleY(1); }
+            25% { transform: translateX(-50%) rotate(4deg) scaleX(0.88) scaleY(1.08); }
+            50% { transform: translateX(-50%) rotate(-2deg) scaleX(1.05) scaleY(0.95); }
+            75% { transform: translateX(-50%) rotate(3deg) scaleX(0.92) scaleY(1.05); }
+            100% { transform: translateX(-50%) rotate(-3deg) scaleX(1) scaleY(1); }
+        }
+
+        @keyframes flameGlow {
+            0% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+        }
+
+        @keyframes flameCore {
+            0% { height: 7px; opacity: 0.8; }
+            100% { height: 10px; opacity: 1; }
+        }
+
+        /* Light cast on surroundings */
+        .candle-light {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 200, 60, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            animation: candleFlicker 2s ease-in-out infinite;
+        }
+
+        @keyframes candleFlicker {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(0.95); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* Candle stick */
+        .candle-stick {
+            width: 8px;
+            height: 50px;
+            background: linear-gradient(90deg, #E8D5B8 0%, #FFF5E6 40%, #E8D5B8 100%);
+            border-radius: 2px 2px 0 0;
+            position: relative;
+        }
+
+        .candle-stick::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 5px;
+            background: #333;
+            border-radius: 1px;
+        }
+
+        /* Wax drip */
+        .wax-drip {
+            position: absolute;
+            bottom: -3px;
+            width: 5px;
+            height: 8px;
+            background: #F5E6CC;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .wax-drip-1 { left: 0; height: 6px; }
+        .wax-drip-2 { right: -1px; height: 10px; animation: dripGrow 4s ease-in-out infinite; }
+
+        @keyframes dripGrow {
+            0%, 100% { height: 8px; }
+            50% { height: 12px; }
+        }
+
+        /* Cake tiers */
+        .cake-tier {
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .tier-top {
+            width: 120px;
+            height: 50px;
+            background: linear-gradient(180deg, #3D2B1A 0%, #2A1D10 60%, #1E1408 100%);
+            border-radius: 6px 6px 4px 4px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Frosting stripe */
+        .tier-top::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            opacity: 0.6;
+        }
+
+        .tier-top::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+            opacity: 0.4;
+        }
+
+        .tier-bottom {
+            width: 170px;
+            height: 65px;
+            background: linear-gradient(180deg, #2A1D10 0%, #1E1408 50%, #140E06 100%);
+            border-radius: 4px 4px 8px 8px;
+            margin: 0 auto;
+            margin-top: -2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tier-bottom::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            opacity: 0.5;
+        }
+
+        .tier-bottom::after {
+            content: '';
+            position: absolute;
+            top: 38px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+            opacity: 0.35;
+        }
+
+        /* Gold drip on cake */
+        .cake-drips {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+
+        .cake-drip {
+            width: 6px;
+            background: linear-gradient(180deg, var(--gold-primary), rgba(232, 194, 82, 0.3));
+            border-radius: 0 0 50% 50%;
+            animation: cakeDripAnim 3s ease-in-out infinite;
+        }
+
+        .cake-drip:nth-child(1) { height: 12px; animation-delay: 0s; }
+        .cake-drip:nth-child(2) { height: 18px; animation-delay: 0.5s; }
+        .cake-drip:nth-child(3) { height: 10px; animation-delay: 1s; }
+        .cake-drip:nth-child(4) { height: 20px; animation-delay: 0.3s; }
+        .cake-drip:nth-child(5) { height: 14px; animation-delay: 0.8s; }
+
+        @keyframes cakeDripAnim {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Cake plate */
+        .cake-plate {
+            width: 210px;
+            height: 12px;
+            background: linear-gradient(180deg, #888 0%, #555 50%, #333 100%);
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            margin: 0 auto;
+            margin-top: -1px;
+            position: relative;
+        }
+
+        .cake-plate::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 5%;
+            width: 90%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            border-radius: 50%;
+        }
+
+        /* Cake glow on surface */
+        .cake-surface-glow {
+            width: 200px;
+            height: 30px;
+            background: radial-gradient(ellipse, rgba(232, 194, 82, 0.06) 0%, transparent 70%);
+            margin: 5px auto 0;
+            border-radius: 50%;
+        }
+
+        /* Sparkle dots on cake */
+        .cake-sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .cake-wish-text {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(13px, 3.5vw, 16px);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-top: 50px;
+            text-shadow: 0 0 25px rgba(232, 194, 82, 0.3);
+            font-weight: 500;
+        }
+
+        .cake-blow-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(14px, 3.5vw, 17px);
+            font-style: italic;
+            color: rgba(255,255,255,0.4);
+            margin-top: 20px;
+            font-weight: 400;
+        }
+
+        /* ============================================
+           VIGNETTE & GRAIN
+           ============================================ */
+        .vignette {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+        }
+
+        .film-grain {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9997;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+            animation: grainMove 0.5s steps(10) infinite;
+        }
+
+        @keyframes grainMove {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-2%, -2%); }
+            30% { transform: translate(1%, 3%); }
+            50% { transform: translate(-3%, 1%); }
+            70% { transform: translate(3%, -1%); }
+            90% { transform: translate(-1%, 2%); }
+        }
+
+        /* ============================================
+           SPACERS & PROGRESS
+           ============================================ */
+        .scene-spacer {
+            height: 12vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spacer-dot {
+            width: 3px; height: 3px;
+            background: var(--gold-dark);
+            border-radius: 50%;
+            opacity: 0.35;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary));
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* ============================================
+           EMBER PARTICLES
+           ============================================ */
+        .ember {
+            position: fixed;
+            width: 2px; height: 2px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            animation: emberFloat linear infinite;
+        }
+
+        @keyframes emberFloat {
+            0% { opacity: 0; transform: translateY(100vh) translateX(0) scale(1); }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.3; }
+            100% { opacity: 0; transform: translateY(-20vh) translateX(30px) scale(0.3); }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 380px) {
+            .scene { padding: 40px 22px; }
+            .memory-fragment { width: 240px; }
+            .tier-top { width: 100px; height: 42px; }
+            .tier-bottom { width: 145px; height: 55px; }
+            .cake-plate { width: 180px; }
+        }
+
+        @media (min-width: 500px) {
+            .scene { padding: 60px 50px; }
+        }
+
+        @media (max-height: 700px) {
+            .scene { min-height: 90vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-line"></div>
+        <div class="preloader-text">A Tribute</div>
+        <div class="preloader-tap">Tap to Enter</div>
+    </div>
+
+    <!-- OVERLAYS -->
+    <div class="bg-gradient"></div>
+    <div class="vignette"></div>
+    <div class="film-grain"></div>
+
+    <div class="light-flare flare-1"></div>
+    <div class="light-flare flare-2"></div>
+    <div class="light-flare flare-3"></div>
+
+    <div class="light-streak streak-1"></div>
+    <div class="light-streak streak-2"></div>
+
+    <canvas id="particles-canvas"></canvas>
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <!-- MAIN EXPERIENCE -->
+    <div id="main-experience">
+
+        <!-- SCENE 1: INTRO -->
+        <section class="scene" id="scene-intro">
+            <div class="intro-year reveal reveal-delay-1"></div>
+            <div class="gold-line reveal reveal-delay-2"></div>
+            <h1 class="intro-title reveal reveal-delay-3">
+                Some bonds<br>don't need<br>a reason.
+            </h1>
+            <div class="gold-line reveal reveal-delay-4"></div>
+            <div class="intro-subtitle reveal reveal-delay-5">A Brotherhood Tribute</div>
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+
+        <div class="scene-spacer"><div class="spacer-dot"></div></div>
+
+        <!-- SCENE 2: DISTANCE -->
+        <section class="scene" id="scene-distance">
+            <div class="distance-label reveal">Chapter I</div>
+            <div class="gold-line-short reveal reveal-delay-1"></div>
+            <p class="distance-quote reveal reveal-delay-2">
+                We are miles apart today.<br><br>
+                But some connections<br>
+                don't follow the rules<br>
+                of <em>distance</em>.
+            </p>
+            <div style="margin-top: 50px;">
+                <div class="gold-line reveal reveal-delay-3"></div>
+            </div>
+            <p class="distance-quote distance-sub reveal reveal-delay-4" style="margin-top: 40px;">
+                They follow the rules<br>of <em>soul</em>.
+            </p>
+        </section>
+
+        <div class="scene-spacer"><div class="spacer-dot"></div></div>
+
+        <!-- SCENE 3: MESSAGE -->
+        <section class="scene" id="scene-message">
+            <div class="msg-block reveal">
+                <p class="msg-text">You were never just a friend.</p>
+            </div>
+            <div class="msg-block reveal reveal-delay-2">
+                <p class="msg-text">
+                    You are the <span class="highlight">brother</span><br>
+                    life chose to give me.
+                </p>
+            </div>
+            <div class="gold-line reveal reveal-delay-3"></div>
+            <div class="msg-block reveal reveal-delay-4" style="margin-top: 40px;">
+                <p class="msg-text">
+                    The one who understood<br>
+                    without words.<br><br>
+                    The one who stood<br>
+                    when the world<br>
+                    <span class="strong-word">walked away</span>.
+                </p>
+            </div>
+        </section>
+
+        <div class="scene-spacer"><div class="spacer-dot"></div></div>
+
+        <!-- SCENE 4: MEMORIES -->
+        <section class="scene" id="scene-memories">
+            <div class="memory-label reveal">Fragments of Us</div>
+            <div class="memory-grid">
+                <div class="memory-fragment reveal reveal-delay-1">
+                    <span class="memory-fragment-number">001</span>
+                    <p class="memory-fragment-text">The late nights that<br>turned into legends</p>
+                </div>
+                <div class="memory-fragment reveal reveal-delay-2">
+                    <span class="memory-fragment-number">002</span>
+                    <p class="memory-fragment-text">The laughs that<br>needed no reason</p>
+                </div>
+                <div class="memory-fragment reveal reveal-delay-3">
+                    <span class="memory-fragment-number">003</span>
+                    <p class="memory-fragment-text">The silence that<br>spoke everything</p>
+                </div>
+                <div class="memory-fragment reveal reveal-delay-4">
+                    <span class="memory-fragment-number">004</span>
+                    <p class="memory-fragment-text">The moments that made us<br><em style="color: var(--gold-primary);">brothers forever</em></p>
+                </div>
+            </div>
+            <div class="gold-line reveal reveal-delay-5"></div>
+            <p class="memories-outro reveal reveal-delay-6" style="margin-top: 40px;">
+                Every memory with you<br>is a chapter I'll<br>never let fade.
+            </p>
+        </section>
+
+        <div class="scene-spacer"><div class="spacer-dot"></div></div>
+
+        <!-- SCENE 5: BUILD-UP -->
+        <section class="scene" id="scene-buildup">
+            <div class="buildup-word dim reveal">Through</div>
+            <div class="buildup-word white reveal reveal-delay-1">Every</div>
+            <div class="buildup-word white reveal reveal-delay-2">Storm</div>
+            <div class="buildup-separator reveal reveal-delay-3">
+                <div class="buildup-dot" style="transition-delay: 0.8s;"></div>
+                <div class="buildup-dot" style="transition-delay: 1.0s;"></div>
+                <div class="buildup-dot" style="transition-delay: 1.2s;"></div>
+            </div>
+            <div class="buildup-word dim reveal reveal-delay-3">Through</div>
+            <div class="buildup-word white reveal reveal-delay-4">Every</div>
+            <div class="buildup-word gold reveal reveal-delay-5">Victory</div>
+            <p class="buildup-bridge reveal reveal-delay-6">
+                You have been the one constant<br>in a world of change.
+            </p>
+        </section>
+
+        <div class="scene-spacer"><div class="spacer-dot"></div></div>
+
+        <!-- SCENE 6: FINALE -->
+        <section class="scene" id="scene-finale">
+            <div class="radial-burst" id="radial-burst"></div>
+            <div class="finale-container">
+                <p class="finale-pretext reveal">And so today, across every mile between us…</p>
+                <div style="margin: 30px 0;">
+                    <div class="gold-line reveal reveal-delay-1"></div>
+                </div>
+                <div class="finale-main reveal-scale reveal-delay-2">
+                    <div class="finale-glow" id="finale-glow"></div>
+                    <span class="finale-hb reveal reveal-delay-3">Happy Birthday</span>
+                    <div class="finale-name" id="finale-name">
+                        Yuvraj
+                        <span class="bhai">Bhai</span>
+                    </div>
+                    <span class="finale-period" id="finale-period">.</span>
+                </div>
+                <div style="margin: 30px 0;">
+                    <div class="gold-line reveal reveal-delay-5"></div>
+                </div>
+                <p class="finale-posttext reveal reveal-delay-6">
+                    Distance can separate us,<br>
+                    but it will never<br>
+                    break what we are.
+                </p>
+                <div class="finale-signature reveal reveal-delay-6">
+                    <div class="finale-from">With Respect & Brotherhood</div>
+                    <div class="finale-sender"> Arsalaan.</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="scene-spacer"><div class="spacer-dot"></div></div>
+
+        <!-- SCENE 7: CAKE -->
+        <section class="scene" id="scene-cake">
+            <div class="cake-wrapper">
+                <div class="cake reveal-scale">
+
+                    <!-- Candle -->
+                    <div class="candle-group" style="margin: 0 auto;">
+                        <div class="flame-container">
+                            <div class="candle-light"></div>
+                            <div class="flame-glow"></div>
+                            <div class="flame"></div>
+                            <div class="flame-core"></div>
+                        </div>
+                        <div class="candle-stick">
+                            <div class="wax-drip wax-drip-1"></div>
+                            <div class="wax-drip wax-drip-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Top Tier -->
+                    <div class="tier-top">
+                        <div class="cake-sparkle" style="top: 8px; left: 20px; animation-delay: 0s;"></div>
+                        <div class="cake-sparkle" style="top: 22px; right: 15px; animation-delay: 0.7s;"></div>
+                        <div class="cake-sparkle" style="bottom: 8px; left: 50%; animation-delay: 1.4s;"></div>
+                    </div>
+
+                    <!-- Bottom Tier -->
+                    <div class="tier-bottom" style="position: relative;">
+                        <div class="cake-drips">
+                            <div class="cake-drip"></div>
+                            <div class="cake-drip"></div>
+                            <div class="cake-drip"></div>
+                            <div class="cake-drip"></div>
+                            <div class="cake-drip"></div>
+                        </div>
+                        <div class="cake-sparkle" style="top: 20px; left: 25px; animation-delay: 0.3s;"></div>
+                        <div class="cake-sparkle" style="top: 10px; right: 30px; animation-delay: 1s;"></div>
+                        <div class="cake-sparkle" style="bottom: 15px; left: 60%; animation-delay: 1.8s;"></div>
+                        <div class="cake-sparkle" style="bottom: 10px; left: 20px; animation-delay: 2.2s;"></div>
+                    </div>
+
+                    <!-- Plate -->
+                    <div class="cake-plate"></div>
+                    <div class="cake-surface-glow"></div>
+                </div>
+
+                <p class="cake-wish-text reveal reveal-delay-3" style="margin-top: 45px;">Make a Wish</p>
+                <p class="cake-blow-text reveal reveal-delay-4">& blow out the candle, Bhai</p>
+            </div>
+        </section>
+
+        <div style="height: 12vh;"></div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        /* ==========================================
+           1. PRELOADER
+           ========================================== */
+        const preloader = document.getElementById('preloader');
+        const mainExperience = document.getElementById('main-experience');
+
+        preloader.addEventListener('click', () => {
+            preloader.classList.add('fade-out');
+            setTimeout(() => {
+                mainExperience.classList.add('visible');
+                initParticles();
+                createEmbers();
+            }, 800);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.code === 'Enter') preloader.click();
+        });
+
+        /* ==========================================
+           2. SCROLL REVEAL OBSERVER
+           ========================================== */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.classList.contains('buildup-separator')) {
+                        entry.target.querySelectorAll('.buildup-dot').forEach(d => d.classList.add('visible'));
+                    }
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal, .reveal-scale, .gold-line, .gold-line-short, .memory-fragment, .buildup-separator').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        /* ==========================================
+           3. FINALE SPECIAL EFFECTS
+           ========================================== */
+        const finaleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => document.getElementById('radial-burst').classList.add('active'), 500);
+                    setTimeout(() => document.getElementById('finale-glow').classList.add('active'), 1200);
+                    setTimeout(() => document.getElementById('finale-name').classList.add('shimmer'), 1800);
+                    setTimeout(() => document.getElementById('finale-period').classList.add('pop'), 2400);
+                    finaleObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        finaleObserver.observe(document.getElementById('scene-finale'));
+
+        /* ==========================================
+           4. PARTICLE SYSTEM
+           ========================================== */
+        let particlesInit = false;
+
+        function initParticles() {
+            if (particlesInit) return;
+            particlesInit = true;
+
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = [];
+            for (let i = 0; i < 30; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.8 + 0.4,
+                    speedX: (Math.random() - 0.5) * 0.15,
+                    speedY: (Math.random() - 0.5) * 0.1 - 0.05,
+                    opacity: Math.random() * 0.35 + 0.08,
+                    opacityDir: (Math.random() - 0.5) * 0.004
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    p.opacity += p.opacityDir;
+                    if (p.opacity <= 0.05 || p.opacity >= 0.4) p.opacityDir *= -1;
+                    if (p.x < -10) p.x = canvas.width + 10;
+                    if (p.x > canvas.width + 10) p.x = -10;
+                    if (p.y < -10) p.y = canvas.height + 10;
+                    if (p.y > canvas.height + 10) p.y = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(232, 194, 82, ${Math.max(0, p.opacity)})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        /* ==========================================
+           5. FLOATING EMBERS
+           ========================================== */
+        function createEmbers() {
+            for (let i = 0; i < 7; i++) {
+                const ember = document.createElement('div');
+                ember.classList.add('ember');
+                ember.style.left = Math.random() * 100 + '%';
+                ember.style.animationDuration = (Math.random() * 12 + 10) + 's';
+                ember.style.animationDelay = (Math.random() * 15) + 's';
+                const s = (Math.random() * 2 + 1) + 'px';
+                ember.style.width = s;
+                ember.style.height = s;
+                document.body.appendChild(ember);
+            }
+        }
+
+        /* ==========================================
+           6. PROGRESS BAR
+           ========================================== */
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progress-bar').style.width = scrollPercent + '%';
+        }, { passive: true });
+
+        /* ==========================================
+           7. PARALLAX FLARES
+           ========================================== */
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const sy = window.scrollY;
+                    document.querySelectorAll('.light-flare').forEach((f, i) => {
+                        f.style.transform = `translateY(${sy * (0.02 + i * 0.015)}px)`;
+                    });
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        /* ==========================================
+           8. VISIBILITY PERF
+           ========================================== */
+        document.addEventListener('visibilitychange', () => {
+            document.body.style.animationPlayState = document.hidden ? 'paused' : 'running';
+        });
+    </script>
+
+</body>
+</html>
